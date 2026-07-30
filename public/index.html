@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theo dõi Quảng cáo Đối thủ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>📊 Theo dõi Quảng cáo Đối thủ</h1>
+    <div id="system-status" class="system-status">Đang kiểm tra API...</div>
+  </header>
+
+  <main>
+    <!-- PHẦN 1: Tải danh sách quảng cáo (chưa cào website) -->
+    <section class="controls">
+      <div class="control-group">
+        <label for="advertiser-select">Nhà quảng cáo:</label>
+        <select id="advertiser-select">
+          <option value="all">— Tất cả (All) —</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="only-today">
+          <input type="checkbox" id="only-today" checked />
+          Chỉ hiện ads đang chạy hôm nay
+        </label>
+      </div>
+
+      <button id="btn-load" class="btn btn-primary">🔍 Tải TẤT CẢ quảng cáo</button>
+    </section>
+
+    <!-- Tìm kiếm nhà quảng cáo mới (lấy ID) -->
+    <section class="search-section">
+      <details>
+        <summary>➕ Tìm ID nhà quảng cáo mới (advertisers-search)</summary>
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Nhập tên thương hiệu, ví dụ: nike" />
+          <button id="btn-search" class="btn">Tìm kiếm</button>
+        </div>
+        <div id="search-results"></div>
+      </details>
+    </section>
+
+    <!-- PHẦN 2: Thanh công cụ — chọn ads rồi tìm website + xuất dữ liệu -->
+    <section class="toolbar" id="toolbar" style="display:none;">
+      <span id="result-summary"></span>
+      <div class="toolbar-buttons">
+        <button id="btn-find-websites" class="btn btn-primary">🌐 Tìm website (<span id="selected-count">0</span> đã chọn)</button>
+        <button id="btn-export-csv" class="btn btn-success">⬇️ Xuất CSV</button>
+        <button id="btn-copy" class="btn">📋 Copy (dán vào Excel)</button>
+      </div>
+    </section>
+
+    <!-- Kết quả -->
+    <section id="loading" class="loading" style="display:none;">
+      <div class="spinner"></div>
+      <span id="loading-text">Đang tải dữ liệu...</span>
+    </section>
+
+    <section id="results"></section>
+  </main>
+
+  <!-- Modal chi tiết quảng cáo -->
+  <div id="modal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <span class="modal-close" id="modal-close">&times;</span>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" style="display:none;"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
