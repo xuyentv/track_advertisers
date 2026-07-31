@@ -3,63 +3,149 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Theo dõi Quảng cáo Đối thủ</title>
+  <title>AdTracker — Theo dõi Quảng cáo Đối thủ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <h1>📊 Theo dõi Quảng cáo Đối thủ</h1>
-    <div id="system-status" class="system-status">Đang kiểm tra API...</div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true"><span>AT</span></div>
+        <div>
+          <h1>AdTracker<span class="accent">.pro</span></h1>
+          <p class="brand-sub">Competitor intelligence workspace</p>
+        </div>
+      </div>
+      <div id="system-status" class="system-status"><span class="status-dot"></span>Đang kiểm tra API...</div>
+    </div>
   </header>
 
   <main>
-    <!-- PHẦN 1: Tải danh sách quảng cáo (chưa cào website) -->
-    <section class="controls">
-      <div class="control-group">
-        <label for="advertiser-select">Nhà quảng cáo:</label>
-        <select id="advertiser-select">
-          <option value="all">— Tất cả (All) —</option>
-        </select>
+    <section class="workspace-hero">
+      <div>
+        <span class="eyebrow">Google Ads Intelligence</span>
+        <h2>Biến dữ liệu quảng cáo thành <span>lợi thế cạnh tranh.</span></h2>
+        <p>Khám phá creative, website đích và traffic đối thủ trong một quy trình nghiên cứu liền mạch.</p>
       </div>
-
-      <div class="control-group">
-        <label for="only-today">
-          <input type="checkbox" id="only-today" checked />
-          Chỉ hiện ads đang chạy hôm nay
-        </label>
+      <div class="hero-flow" aria-label="Quy trình sử dụng">
+        <div><b>01</b><span>Khám phá ads</span></div>
+        <i></i>
+        <div><b>02</b><span>Tìm website</span></div>
+        <i></i>
+        <div><b>03</b><span>Phân tích traffic</span></div>
       </div>
-
-      <button id="btn-load" class="btn btn-primary">🔍 Tải TẤT CẢ quảng cáo</button>
     </section>
 
-    <!-- Tìm kiếm nhà quảng cáo mới (lấy ID) -->
-    <section class="search-section">
-      <details>
-        <summary>➕ Tìm ID nhà quảng cáo mới (advertisers-search)</summary>
-        <div class="search-box">
-          <input type="text" id="search-input" placeholder="Nhập tên thương hiệu, ví dụ: nike" />
-          <button id="btn-search" class="btn">Tìm kiếm</button>
+    <!-- Bảng điều khiển -->
+    <section class="panel control-panel">
+      <div class="tabs" role="tablist" aria-label="Công cụ phân tích">
+        <button class="tab active" id="tab-advertiser" data-tab="advertiser"><span class="tab-icon">◫</span><span>Nhà quảng cáo<small>Theo dõi danh sách</small></span></button>
+        <button class="tab" id="tab-domain" data-tab="domain"><span class="tab-icon">◎</span><span>Check domain<small>Reverse lookup</small></span></button>
+        <button class="tab" id="tab-search" data-tab="search"><span class="tab-icon">⌕</span><span>Tìm ID mới<small>Khám phá thương hiệu</small></span></button>
+        <button class="tab" id="tab-partner-ai" data-tab="partner-ai"><span class="tab-icon">✦</span><span>Partner Form AI<small>AI assistant</small></span></button>
+      </div>
+
+      <!-- Tab 1: theo nhà quảng cáo -->
+      <div class="tab-panel" id="controls-advertiser">
+        <div class="control-row">
+          <div class="field">
+            <label for="advertiser-select">Nhà quảng cáo</label>
+            <select id="advertiser-select">
+              <option value="all">— Tất cả (All) —</option>
+            </select>
+          </div>
+          <label class="switch-label" for="only-today">
+            <input type="checkbox" id="only-today" checked />
+            <span>Chỉ ads đang chạy hôm nay</span>
+          </label>
+          <div class="actions">
+            <button id="btn-load" class="btn btn-primary">▶ Tải quảng cáo</button>
+            <button id="btn-stop" class="btn btn-danger" style="display:none;">⏹ Dừng</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: check theo domain -->
+      <div class="tab-panel" id="controls-domain" style="display:none;">
+        <div class="control-row">
+          <div class="field grow">
+            <label for="domain-input">Domain</label>
+            <input type="text" id="domain-input" placeholder="ví dụ: boogzelclothing.com" spellcheck="false" autocomplete="off" />
+          </div>
+          <label class="switch-label" for="only-today-domain">
+            <input type="checkbox" id="only-today-domain" checked />
+            <span>Chỉ ads đang chạy hôm nay</span>
+          </label>
+          <div class="actions">
+            <button id="btn-load-domain" class="btn btn-primary">▶ Check domain</button>
+            <button id="btn-stop-domain" class="btn btn-danger" style="display:none;">⏹ Dừng</button>
+          </div>
+        </div>
+        <p class="hint">💡 Có thể dán cả URL đầy đủ (https://www.example.com/trang) — hệ thống tự chuẩn hoá về domain trần.</p>
+      </div>
+
+      <!-- Tab 3: tìm ID nhà quảng cáo mới -->
+      <div class="tab-panel" id="controls-search" style="display:none;">
+        <div class="control-row">
+          <div class="field grow">
+            <label for="search-input">Tên thương hiệu</label>
+            <input type="text" id="search-input" placeholder="ví dụ: nike" spellcheck="false" autocomplete="off" />
+          </div>
+          <div class="actions">
+            <button id="btn-search" class="btn btn-primary">🔎 Tìm kiếm</button>
+          </div>
         </div>
         <div id="search-results"></div>
-      </details>
+      </div>
+
+      <!-- Tab 4: công cụ tạo câu trả lời đăng ký Partner/Affiliate -->
+      <div class="tab-panel partner-ai-panel" id="controls-partner-ai" style="display:none;">
+        <iframe
+          id="partner-ai-frame"
+          title="Partner Form AI"
+          src="partner-form-ai.html"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+        ></iframe>
+      </div>
     </section>
 
-    <!-- PHẦN 2: Thanh công cụ — chọn ads rồi tìm website + xuất dữ liệu -->
-    <section class="toolbar" id="toolbar" style="display:none;">
-      <span id="result-summary"></span>
+    <!-- Thanh tiến trình tổng -->
+    <section id="global-progress" class="global-progress" style="display:none;">
+      <div class="gp-head">
+        <div class="gp-text" id="gp-text"></div>
+        <div class="gp-pct" id="gp-pct">0%</div>
+      </div>
+      <div class="gp-bar"><div class="gp-fill" id="gp-fill"></div></div>
+    </section>
+
+    <!-- Thanh công cụ: tổng kết + lọc nhanh + hành động -->
+    <section class="panel toolbar" id="toolbar" style="display:none;">
+      <div class="toolbar-context">
+        <span class="toolbar-label">Kết quả phân tích</span>
+        <span id="result-summary" class="summary-chip"></span>
+      </div>
+      <div class="filter-wrap"><span>⌕</span><input type="text" id="filter-input" class="filter-input" placeholder="Lọc domain, tiêu đề, creative ID..." autocomplete="off" /></div>
+      <div class="days-filter" id="days-filter" aria-label="Lọc theo số ngày chạy">
+        <span class="days-filter-label">Số ngày</span>
+        <button type="button" class="days-filter-btn active" data-min-days="0">Tất cả</button>
+        <button type="button" class="days-filter-btn" data-min-days="30">30+</button>
+        <button type="button" class="days-filter-btn" data-min-days="45">45+</button>
+        <button type="button" class="days-filter-btn" data-min-days="60">60+</button>
+        <button type="button" class="days-filter-btn" data-min-days="90">90+</button>
+      </div>
       <div class="toolbar-buttons">
-        <button id="btn-find-websites" class="btn btn-primary">🌐 Tìm website (<span id="selected-count">0</span> đã chọn)</button>
-        <button id="btn-export-csv" class="btn btn-success">⬇️ Xuất CSV</button>
-        <button id="btn-copy" class="btn">📋 Copy (dán vào Excel)</button>
+        <button id="btn-find-websites" class="btn btn-primary" disabled>🌐 Tìm website (<span id="selected-count">0</span>)</button>
+        <button id="btn-request-traffic" class="btn btn-primary" disabled>📊 Request traffic (<span id="traffic-domain-count">0</span>)</button>
+        <button id="btn-export-csv" class="btn btn-success">⬇ Xuất CSV</button>
+        <button id="btn-copy" class="btn btn-ghost">📋 Copy Excel</button>
       </div>
     </section>
 
     <!-- Kết quả -->
-    <section id="loading" class="loading" style="display:none;">
-      <div class="spinner"></div>
-      <span id="loading-text">Đang tải dữ liệu...</span>
-    </section>
-
     <section id="results"></section>
   </main>
 
